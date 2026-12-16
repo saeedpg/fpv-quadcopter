@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1117"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="42dp"
+        android:background="#161B22"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:backgroundTint="#DA3633"
+            android:text="STOP (0)"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <ToggleButton
+            android:id="@+id/btnTilt"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#30363D"
+            android:textColor="#FFFFFF"
+            android:textOff="Tilt: OFF"
+            android:textOn="Tilt: ON"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnZeroTilt"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#1F6FEB"
+            android:text="Zero"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/etIp"
+            android:layout_width="120dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="8dp"
+            android:background="#0D1117"
+            android:gravity="center"
+            android:inputType="text"
+            android:paddingHorizontal="6dp"
+            android:text="192.168.4.1"
+            android:textColor="#E6EDF3"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnConnectStream"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#238636"
+            android:text="Stream"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvTelemetry"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:text="T:0 Y:0 P:0 R:0"
+            android:textColor="#79C0FF"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+    </LinearLayout>
+
+    <com.fpvquad.controller.DualJoystickView
+        android:id="@+id/joystickLeft"
+        android:layout_width="175dp"
+        android:layout_height="175dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
+
+    <WebView
+        android:id="@+id/webStream"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginVertical="8dp"
+        android:background="#000000"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/joystickRight"
+        app:layout_constraintStart_toEndOf="@id/joystickLeft"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
+
+    <com.fpvquad.controller.DualJoystickView
+        android:id="@+id/joystickRight"
+        android:layout_width="175dp"
+        android:layout_height="175dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
